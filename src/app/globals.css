@@ -1,15 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf8f1;
+  --foreground: #392f27;
+  --store-ivory: #fbf8f1;
+  --store-cream: #f3eee4;
+  --store-paper: #fffdf8;
+  --store-terracotta: #a45f40;
+  --store-terracotta-dark: #80442f;
+  --store-earth: #684b38;
+  --store-wood: #8a6848;
+  --store-muted: #80776b;
+  --store-border: #e8e0d3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plus-jakarta-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-fraunces), serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +36,16 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-plus-jakarta-sans), sans-serif;
+}
+
+a,
+button {
+  cursor: pointer;
+}
+
+a:active,
+button:active {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
 }
