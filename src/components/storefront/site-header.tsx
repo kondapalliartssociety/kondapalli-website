@@ -33,7 +33,7 @@ export function SiteHeader() {
           <Link href="/">Home</Link>
           <Link href="/products">Shop</Link>
           <Link href="/categories">Categories</Link>
-          <Link href="/#contact">Contact</Link>
+          <Link href="/contact">Contact</Link>
         </nav>
 
         <div className="store-header-tools">
@@ -140,7 +140,7 @@ export function SiteHeader() {
           <Link href="/categories" onClick={() => setMenuOpen(false)}>
             Categories
           </Link>
-          <Link href="/#contact" onClick={() => setMenuOpen(false)}>
+          <Link href="/contact" onClick={() => setMenuOpen(false)}>
             Contact
           </Link>
           <Link href="/cart" onClick={() => setMenuOpen(false)}>

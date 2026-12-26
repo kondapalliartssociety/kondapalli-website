@@ -62,6 +62,14 @@ async function AccountContent() {
         </dl>
         <CustomerLogoutButton />
       </section>
+      <section className="store-account-card store-account-orders-link">
+        <div className="store-account-card-heading">
+          <h2>Enquiries</h2>
+          <Link className="store-text-link" href="/contact">
+            Contact customer care
+          </Link>
+        </div>
+      </section>
     </>
   );
 }

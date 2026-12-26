@@ -142,7 +142,12 @@ export function CustomerCartPage() {
               <span>Total</span>
               <span>{formatStorePrice(cart.total)}</span>
             </div>
-            <p>Shipping and checkout will be available in a future update.</p>
+            <p>
+              Delivery is currently free. Review your order before placing it.
+            </p>
+            <Link className="store-primary-link" href="/checkout">
+              Continue to checkout
+            </Link>
             <Link className="store-secondary-button" href="/products">
               Continue shopping
             </Link>

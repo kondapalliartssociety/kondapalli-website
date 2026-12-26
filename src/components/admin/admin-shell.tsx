@@ -8,9 +8,9 @@ const navigation = [
   { label: "Overview", href: "/admin/dashboard" },
   { label: "Products", href: "/admin/dashboard/products" },
   { label: "Categories", href: "/admin/dashboard/categories" },
-  { label: "Orders", href: null },
+  { label: "Orders", href: "/admin/dashboard/orders" },
   { label: "Customers", href: null },
-  { label: "Enquiries", href: null },
+  { label: "Enquiries", href: "/admin/dashboard/enquiries" },
   { label: "Settings", href: null },
 ];
 

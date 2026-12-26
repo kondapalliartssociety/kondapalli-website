@@ -32,7 +32,7 @@ async function HomeContent() {
       <section className="store-hero">
         <div className="store-hero-copy">
           <p className="store-eyebrow">A living craft from Andhra Pradesh</p>
-          <h1>Little works of art, made to be treasured.</h1>
+          <h1>Timeless Stories Carved in Wood</h1>
           <p className="store-hero-description">
             Meet the character-filled wooden toys of Kondapalli, shaped and
             painted by hand with generations of care.

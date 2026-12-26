@@ -11,8 +11,8 @@ export default function AdminDashboardPage() {
           Welcome to your admin workspace
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-[#777164]">
-          Manage the products, categories, orders, customers, and enquiries for
-          your Kondapalli Bommalu store from one place.
+          Manage products, categories, and customer orders for your Kondapalli
+          Bommalu store from one place.
         </p>
       </section>
 
@@ -21,9 +21,8 @@ export default function AdminDashboardPage() {
           Catalog management is ready
         </p>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-[#82796b]">
-          Add products, organize categories, and manage what is published in
-          your store. Order and customer management can be added as those
-          workflows are introduced.
+          Add products, organize categories, and review customer orders. Order
+          status updates remain separate from payment status.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link
@@ -37,6 +36,12 @@ export default function AdminDashboardPage() {
             href="/admin/dashboard/categories"
           >
             Manage categories
+          </Link>
+          <Link
+            className="inline-flex rounded-xl border border-[#dfd1bd] bg-[#fffdf8] px-4 py-2.5 text-sm font-semibold text-[#704a2f]"
+            href="/admin/dashboard/orders"
+          >
+            Manage orders
           </Link>
         </div>
       </section>

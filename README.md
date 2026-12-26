@@ -56,6 +56,8 @@ The admin API is protected independently of the dashboard pages:
 | `GET`, `PATCH`, `DELETE` | `/api/admin/categories/[id]` | Read, edit/status-update, and delete an unreferenced category |
 | `GET`, `POST` | `/api/admin/products` | Search/filter/paginate products and create a product |
 | `GET`, `PATCH`, `DELETE` | `/api/admin/products/[id]` | Read/update a product; `DELETE` safely deactivates it to preserve possible order history |
+| `GET` | `/api/admin/orders` | Search, filter by status/date, and paginate orders |
+| `GET`, `PATCH` | `/api/admin/orders/[id]` | Read an order and update its status through allowed transitions |
 | `POST`, `DELETE` | `/api/admin/uploads` | Upload a product image or remove its Cloudinary asset |
 
 Product listing accepts `search`, `category`, `status` (`all`, `active`, or `inactive`), `page`, and `limit` query parameters. Category and product create/update requests use JSON. Product image upload/removal uses multipart form data/JSON respectively.
@@ -127,8 +129,18 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'
 Guests keep only product IDs and quantities in browser local storage. Signed-in
 customers keep their cart in MongoDB. On sign-in, guest items are merged
 idempotently; the server rechecks active products, active categories, stock,
-and current prices. Cart totals are calculated on the server. Checkout and
-payments are not implemented.
+and current prices. Cart totals are calculated on the server.
+
+Authenticated customers with a complete profile can check out at `/checkout`.
+Shipping addresses can be saved, edited, selected, and deleted from checkout.
+Order totals and product snapshots are generated from MongoDB data, and stock
+is checked and reserved when the order is placed. Orders begin with `Pending`
+order and payment statuses; the payment method is `unselected`. Delivery is
+currently free. No payment provider, payment details, or payment confirmation
+is implemented; payment configuration remains a separate future module.
+Customers can review orders at `/account/orders` and `/account/orders/[id]`;
+successful submissions display `/order-confirmation/[id]`. Admins can manage
+orders at `/admin/dashboard/orders` and `/admin/dashboard/orders/[id]`.
 
 Customer APIs:
 
@@ -139,11 +151,15 @@ Customer APIs:
 | `POST` | `/api/customer/logout` | End the customer session |
 | `GET` | `/api/customer/session` | Read the current customer session |
 | `GET`, `PATCH` | `/api/customer/profile` | Read or update the signed-in customer's profile |
+| `GET`, `POST` | `/api/customer/addresses` | List or save the signed-in customer's shipping addresses |
+| `PATCH`, `DELETE` | `/api/customer/addresses/[id]` | Edit or delete one of the customer's saved addresses |
 | `GET` | `/api/customer/cart` | Read the signed-in customer's current cart |
 | `POST` | `/api/customer/cart/items` | Add a product to the signed-in customer's cart |
 | `PATCH`, `DELETE` | `/api/customer/cart/items/[productId]` | Change quantity or remove a cart item |
 | `POST` | `/api/customer/cart/validate` | Validate a guest cart against the current catalog |
 | `POST` | `/api/customer/cart/merge` | Merge guest items into the signed-in customer's cart |
+| `GET`, `POST` | `/api/customer/orders` | List the signed-in customer's orders or place an order from their saved cart |
+| `GET` | `/api/customer/orders/[id]` | Read an order belonging to the signed-in customer |
 | `GET` | `/api/customer/google/start` | Begin Google sign-in |
 | `GET` | `/api/customer/google/callback` | Verify Google sign-in and create the session |
 

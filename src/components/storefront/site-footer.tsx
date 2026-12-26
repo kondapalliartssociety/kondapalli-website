@@ -27,7 +27,8 @@ export function SiteFooter() {
         </div>
         <div className="store-footer-contact">
           <h2>Get in touch</h2>
-          <p>Contact information will be available soon.</p>
+          <p>Have a question about the collection or your order?</p>
+          <Link href="/contact">Send us an enquiry</Link>
         </div>
       </div>
       <div className="store-footer-bottom">
