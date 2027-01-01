@@ -1022,6 +1022,92 @@
   content: "";
 }
 
+/* Skeleton loaders for data-dependent home page sections */
+.store-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #e9dfd0;
+  border-radius: 2px;
+}
+
+.store-skeleton::after {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f2eadf,
+    transparent
+  );
+  animation: store-shimmer 1.4s ease-in-out infinite;
+  content: "";
+}
+
+@keyframes store-shimmer {
+  0% {
+    left: -100%;
+  }
+  40%,
+  100% {
+    left: 100%;
+  }
+}
+
+.store-skeleton-image {
+  background: #e9dfd0;
+  border-radius: 2px;
+}
+
+.store-skeleton-text {
+  background: #e9dfd0;
+  border-radius: 2px;
+}
+
+.store-skeleton-text-short {
+  width: 30%;
+  height: 10px;
+  margin-bottom: 6px;
+}
+
+.store-skeleton-text-title {
+  width: 60%;
+  height: 18px;
+  margin-bottom: 8px;
+}
+
+.store-skeleton-text-price {
+  width: 20%;
+  height: 13px;
+  margin-bottom: 12px;
+}
+
+.store-skeleton-text-button {
+  width: 40%;
+  height: 36px;
+}
+
+.store-skeleton-text-desc {
+  width: 100%;
+  height: 40px;
+  margin-bottom: 13px;
+}
+
+.store-skeleton-text-link {
+  width: 35%;
+  height: 12px;
+}
+
+.store-skeleton-product {
+  min-height: 330px;
+}
+
+.store-skeleton-category {
+  min-height: 250px;
+}
+
 .store-not-found {
   display: flex;
   min-height: 60vh;
